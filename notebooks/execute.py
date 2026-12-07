@@ -27,9 +27,10 @@ import argparse
 import sys
 from importlib import resources
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-import nbformat
-from nbclient import NotebookClient
+if TYPE_CHECKING:  # the notebooks extra, absent from the lint and test jobs
+    from nbformat import NotebookNode
 
 HERE = Path(__file__).resolve().parent
 TABLES = ("brazil_cetesb", "usa_emfac", "usa_moves", "europe_emep")
@@ -41,7 +42,7 @@ def packaged(table: str) -> bool:
     return data.joinpath(f"{table}.parquet").is_file()
 
 
-def required_tables(notebook: nbformat.NotebookNode) -> list[str]:
+def required_tables(notebook: NotebookNode) -> list[str]:
     """EF tables named by the notebook's code cells."""
     code = "\n".join(
         "".join(cell.get("source", "")) for cell in notebook.cells if cell.cell_type == "code"
@@ -68,6 +69,12 @@ def main(argv: list[str] | None = None) -> int:
         ),
     )
     args = parser.parse_args(argv)
+    # Imported here so discovery stays importable without the notebooks extra;
+    # the lint and test jobs install only `dev`, while execution needs nbformat
+    # and nbclient at run time.
+    import nbformat
+    from nbclient import NotebookClient
+
     notebooks = discover_notebooks()
     if not notebooks:
         print("no notebooks found", file=sys.stderr)
