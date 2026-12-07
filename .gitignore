@@ -23,3 +23,7 @@ htmlcov/
 
 # Local R toolchain used for parity fixtures
 .tools/
+
+secrets
+/logseq
+.ipynb_checkpoints

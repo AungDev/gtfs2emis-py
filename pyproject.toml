@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "gtfs2emis-py"
-version = "0.1.0"
+version = "0.1.1"
 description = "Estimate emissions of public transport systems based on GTFS data (Python port of the R gtfs2emis package)."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -73,6 +73,12 @@ notebooks = [
     "nbformat>=5.10",
     "nbclient>=0.10",
     "ipykernel>=6.29",
+    # Interactive charts in the tutorials; 5.24 is the first release with the
+    # MapLibre-based scatter_map/line_map (the Mapbox variants are deprecated).
+    "plotly>=5.24",
+    # Static PNG export from a chart cell (`Figure.write_image`). Kaleido 1
+    # rasterises through a local Chrome/Chromium; plotly 7 refuses kaleido < 1.
+    "kaleido>=1.0",
 ]
 # Optional fetch-time conversion: pyreadr reads the original R `.rda` files for
 # CETESB/EMFAC/MOVES. The EMEP table and the existing Parquet development files

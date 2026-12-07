@@ -25,7 +25,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 from gtfs2emis_py.analysis import emis_grid, emis_summary
 from gtfs2emis_py.emission_model import (  # noqa: E402

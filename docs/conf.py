@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 project = "gtfs2emis-py"
 author = "Aung"
 copyright = "2026, Aung"
-version = "0.1.0"
+version = "0.1.1"
 release = version
 
 extensions = [

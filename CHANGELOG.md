@@ -6,9 +6,10 @@ All notable changes to this project are recorded here. The format follows
 
 ## Versioning rule
 
-- The version lives in two places: `gtfs2emis-py/pyproject.toml`
-  (`[project].version`) and `gtfs2emis_py.__version__`. Both move in the same
-  commit; `tests/test_version.py` fails when they disagree.
+- The version lives in three places: `gtfs2emis-py/pyproject.toml`
+  (`[project].version`), `gtfs2emis_py.__version__` and the Sphinx `version` in
+  `gtfs2emis-py/docs/conf.py`. All three move in the same commit;
+  `tests/test_version.py` fails when any of them disagree.
 - A release is the pair of that commit and an annotated `vX.Y.Z` tag. The
   `Release` workflow builds the sdist and wheel from the tag, smoke-tests the
   wheel in a clean environment and uploads the artifacts.
@@ -19,6 +20,30 @@ All notable changes to this project are recorded here. The format follows
   internal task closed.
 
 ## [Unreleased]
+
+## [0.1.1] - 2026-12-07
+
+### Added
+
+- Beginner tutorial path `notebooks/basic_introduction/`: three executed
+  notebooks that explain GTFS from zero — what a feed is made of, the tables of
+  a real feed with route, stop and trip maps and a service-calendar heatmap, and
+  the stop-to-stop journey table with a one-trip journey map and speed profile.
+- `CONTRIBUTING.md` with the contributor install and workflow.
+
+### Changed
+
+- The README install section recommends one method per audience: `pip install`
+  for users, locked `uv` for contributors, and conda as a subsection that
+  installs with pip.
+- Tutorial charts export committed PNG previews, so the notebooks read on GitHub
+  without running them; each interactive figure stays one uncommented line away.
+- The `notebooks` extra pins `plotly` and `kaleido` for figure rendering.
+
+### Fixed
+
+- Tutorial data paths resolve from the notebook location, so opening a notebook
+  in Jupyter and running `notebooks/execute.py` both find the bundled feeds.
 
 ## [0.1.0] - 2026-11-21
 

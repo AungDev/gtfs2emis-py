@@ -17,9 +17,9 @@ WORKFLOW_DIRS = (
     ROOT.parent / ".github" / "workflows",
 )
 # Release-facing root files. The development repository keeps CHANGELOG.md and
-# .gitignore at its root while the package README stays inside the package
-# directory, so only the package README is read from ROOT.
-ROOT_FILES = (ROOT / "README.md", ROOT / "pyproject.toml")
+# .gitignore at its root while the package README and CONTRIBUTING stay inside
+# the package directory, so only those two are read from ROOT.
+ROOT_FILES = (ROOT / "README.md", ROOT / "CONTRIBUTING.md", ROOT / "pyproject.toml")
 EXTRA_ROOT_FILES = tuple(
     base / name for base in (ROOT, ROOT.parent) for name in ("CHANGELOG.md", ".gitignore")
 )

@@ -205,11 +205,13 @@ jobs:
           enable-cache: true
       - name: Sync the documentation environment
         working-directory: ${{ steps.pkg.outputs.dir }}
-        run: uv sync --locked --extra dev --extra docs --extra notebooks
+        run: uv sync --locked --extra dev --extra docs --extra notebooks --extra data
       # conf.py exists, so the build must stay warning-free.
       - name: Build the docs
         working-directory: ${{ steps.pkg.outputs.dir }}
         run: uv run sphinx-build -W -b html docs docs/_build
+      # --fetch pre-warms the verified CETESB/EMFAC/MOVES cache so the seven
+      # optional tutorials execute instead of being skipped in the release tree.
       - name: Execute the tutorial notebooks
         working-directory: ${{ steps.pkg.outputs.dir }}
-        run: uv run python notebooks/execute.py
+        run: uv run python notebooks/execute.py --fetch

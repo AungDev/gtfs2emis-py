@@ -44,7 +44,20 @@ tree, and `gtfs2emis-py/` in the development checkout:
 
 ## Tutorials
 
-The `notebooks/` directory is an executable tour of the public surface:
+The `notebooks/` directory is an executable tour of the public surface.
+
+### New to GTFS
+
+Start here if you have never opened a transit feed. `basic_introduction/`
+teaches the data model first; no GTFS knowledge is assumed:
+
+| Notebook | Covers |
+|---|---|
+| `basic_introduction/01_what_is_gtfs.ipynb` | what GTFS is, its two halves, the core files and what a feed cannot tell you |
+| `basic_introduction/02_inside_a_feed.ipynb` | the core tables of a real feed, their keys and joins, route/stop/trip maps, service calendars and shapes |
+| `basic_introduction/03_from_feed_to_journey.ipynb` | validation, cleaning, the stop-to-stop distance/speed/time table, a one-trip journey map and the speed profile |
+
+### Library tour
 
 | Notebook | Covers |
 |---|---|
@@ -60,48 +73,41 @@ The `notebooks/` directory is an executable tour of the public surface:
 | `10_ef_models_and_data.ipynb` | EF loader, CETESB/MOVES factors and the CETESB-scaled-EMEP model |
 | `11_validation_and_errors.ipynb` | service dates, fleet/EF/parameter validation and the public error types |
 
-Execute every notebook in memory with:
+Each notebook is committed with its executed outputs; the runner that executes
+them all in memory is described in `CONTRIBUTING.md`.
+
+## Install
+
+The package is published on PyPI and requires Python 3.10+. The EMEP/EEA
+emission-factor table ships inside the wheel, so the plain install is enough
+for the default workflows:
 
 ```bash
-uv run python notebooks/execute.py
+pip install gtfs2emis-py
 ```
 
-## Install (dev)
-
-The environment is managed with [uv](https://docs.astral.sh/uv/) and pinned by
-`uv.lock`; CI installs with `--locked`, so a stale lockfile is a build failure
-rather than a local-only difference.
+The `data` extra adds the R-object conversion used by the fetch-only CETESB,
+EMFAC and MOVES tables (see [Emission-factor data](#emission-factor-data)):
 
 ```bash
-cd gtfs2emis-py
-uv sync --locked --extra dev
+pip install "gtfs2emis-py[data]"
 ```
 
-Run the same gates CI runs:
+**Anaconda / Miniconda.** The package is not on conda-forge: activate the
+environment and install with `pip`, which applies the `pandas<3` cap. Do not
+replace pandas with a `conda install pandas` — conda-forge resolves 3.x, which
+is outside the cap and breaks the GTFS reader.
 
-```bash
-uv run pytest --cov            # coverage floor is 90 % ([tool.coverage.report])
-uv run ruff check .
-uv run ruff format --check .
-uv run mypy src
-```
-
-`pandas` is capped below 3 in `pyproject.toml` while `gtfs-kit` 13.0.1 declares
-`fare_attributes.transfer_duration` as `Int16`; pandas 3 refuses the cast the
-Detroit feed needs. The reason and the removal condition are recorded in
-[`docs/core_dependencies.md`](docs/core_dependencies.md).
+Working on the code? [CONTRIBUTING.md](https://github.com/AungDev/gtfs2emis-py/blob/main/CONTRIBUTING.md)
+has the development environment, the CI gates and the tutorial runner.
 
 ## Emission-factor data
 
 Only the EMEP/EEA table is packaged. The CETESB, EMFAC and MOVES tables are
 fetch-only from their original pinned upstream URLs (the `ipeaGIT/gtfs2emis`
 data files at `0dbca7d`, whose `DESCRIPTION` declares package version `0.1.2`);
-no separate data repository is used. Install the conversion
-extra, then call:
-
-```bash
-pip install "gtfs2emis-py[data]"
-```
+no separate data repository is used. Install the `data` extra (see
+[Install](#install)), then call:
 
 ```python
 from gtfs2emis_py.ef import load_ef_table

@@ -15,3 +15,27 @@ the declared minimums.
 | `pyarrow>=15` | Parquet EF tables and Parquet/GeoParquet output |
 
 Units are carried as `float64` in documented canonical units (km, km/h, g/km, g, m, s) with checks at module boundaries — no unit library. No separate decision record is needed for this choice.
+
+## conda-forge fallback
+
+The PyPI wheels cover the platforms this package targets: `rasterio` and
+`pyarrow` ship manylinux x86_64/aarch64, macOS x86_64/arm64 and Windows wheels
+(`pyarrow` also musllinux, `rasterio` also Windows arm64), and `geopandas` is
+pure Python. A conda-forge install is therefore only needed where no wheel
+exists — ppc64le, s390x, 32-bit — or where the stack must link one specific
+GDAL.
+
+Pin pandas in the conda command as well. Without the pin conda resolves pandas
+3.x, so the cap above is lost before pip reads the package metadata:
+
+```bash
+conda create -n gtfs2emis-py -c conda-forge python=3.12 "pandas>=2.2.2,<3" \
+    geopandas rasterio pyarrow
+conda activate gtfs2emis-py
+cd gtfs2emis-py
+python -m pip install -e ".[dev]"
+```
+
+pip then finds the four heavy dependencies satisfied and installs only
+`gtfs-kit` and the extras. Do not add `pandas` to a later `conda install`: it
+resolves 3.x and overrides the cap.
